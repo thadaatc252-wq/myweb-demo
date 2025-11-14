@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toon World - การ์ตูนและอนิเมะ</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: #333;
+      }
+
+      nav {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #667eea;
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: #764ba2;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 20px;
+        margin: 2rem 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: #666;
+        margin-bottom: 2rem;
+      }
+
+      .toon-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+      }
+
+      .toon-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+      }
+
+      .toon-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .toon-image {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+      }
+
+      .toon-content {
+        padding: 1.5rem;
+      }
+
+      .toon-content h3 {
+        color: #667eea;
+        margin-bottom: 0.5rem;
+      }
+
+      .toon-content p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: transform 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        transform: scale(1.05);
+      }
+
+      footer {
+        background: rgba(255, 255, 255, 0.95);
+        text-align: center;
+        padding: 2rem;
+        margin-top: 4rem;
+      }
+
+      .about-section {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        margin: 2rem 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .about-section h2 {
+        color: #667eea;
+        margin-bottom: 1rem;
+        font-size: 2rem;
+      }
+
+      .about-section p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li class="logo">🎨 Toon World</li>
+        <li><a href="#" id="homeLink">หน้าหลัก</a></li>
+        <li><a href="#" id="aboutLink">เกี่ยวกับ</a></li>
+      </ul>
+    </nav>
+
+    <div class="container">
+      <!-- หน้าหลัก (Index) -->
+      <div id="indexPage">
+        <div class="hero">
+          <h1>🎬 ยินดีต้อนรับสู่ Toon World</h1>
+          <p>สำรวจโลกของการ์ตูนและอนิเมะที่น่าสนใจ</p>
+          <button class="btn" id="exploreBtn">สำรวจเลย!</button>
+        </div>
+
+        <div class="toon-grid" id="toonGrid">
+          <div class="toon-card">
+            <div class="toon-image">🦸‍♂️</div>
+            <div class="toon-content">
+              <h3>ซูเปอร์ฮีโร่</h3>
+              <p>การ์ตูนซูเปอร์ฮีโร่ที่เต็มไปด้วยแอคชั่นและผจญภัย</p>
+            </div>
+          </div>
+
+          <div class="toon-card">
+            <div class="toon-image">🐉</div>
+            <div class="toon-content">
+              <h3>แฟนตาซี</h3>
+              <p>โลกแห่งเวทมนตร์และสิ่งมหัศจรรย์</p>
+            </div>
+          </div>
+
+          <div class="toon-card">
+            <div class="toon-image">😄</div>
+            <div class="toon-content">
+              <h3>คอมเมดี้</h3>
+              <p>การ์ตูนตลกขบขันที่ทำให้คุณหัวเราะ</p>
+            </div>
+          </div>
+
+          <div class="toon-card">
+            <div class="toon-image">🚀</div>
+            <div class="toon-content">
+              <h3>ไซไฟ</h3>
+              <p>ผจญภัยในอนาคตและอวกาศ</p>
+            </div>
+          </div>
+
+          <div class="toon-card">
+            <div class="toon-image">❤️</div>
+            <div class="toon-content">
+              <h3>โรแมนติก</h3>
+              <p>เรื่องราวความรักที่อบอุ่นหัวใจ</p>
+            </div>
+          </div>
+
+          <div class="toon-card">
+            <div class="toon-image">🎭</div>
+            <div class="toon-content">
+              <h3>ดราม่า</h3>
+              <p>เรื่องราวชีวิตที่สะเทือนอารมณ์</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- หน้าเกี่ยวกับ (About) -->
+      <div id="aboutPage" class="hidden">
+        <div class="about-section">
+          <h2>🎨 เกี่ยวกับ Toon World</h2>
+          <p>
+            Toon World เป็นแพลตฟอร์มที่รวบรวมการ์ตูนและอนิเมะคุณภาพจากทั่วโลก
+            เราจัดหาเนื้อหาที่หลากหลายให้กับผู้ชมทุกวัย
+            ตั้งแต่เด็กไปจนถึงผู้ใหญ่
+          </p>
+          <p>
+            ด้วยคอลเลคชั่นที่มีมากกว่า 10,000 เรื่อง
+            เราภูมิใจที่จะนำเสนอเนื้อหาที่ คุณภาพสูง อัพเดทใหม่ทุกวัน
+            และมีระบบค้นหาที่ใช้งานง่าย
+          </p>
+
+          <h2>✨ จุดเด่นของเรา</h2>
+          <p>
+            • คอลเลคชั่นการ์ตูนและอนิเมะมากมายหลากหลายแนว<br />
+            • อัพเดทเนื้อหาใหม่ทุกวัน<br />
+            • ระบบค้นหาและแนะนำที่ชาญฉลาด<br />
+            • รองรับการรับชมบนทุกอุปกรณ์<br />
+            • ชุมชนผู้ชมที่กระตือรือร้น
+          </p>
+
+          <h2>📞 ติดต่อเรา</h2>
+          <p>
+            อีเมล: contact@toonworld.com<br />
+            โทรศัพท์: 02-XXX-XXXX<br />
+            ที่อยู่: กรุงเทพมหานคร ประเทศไทย
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2024 Toon World. All rights reserved. 🎬</p>
+    </footer>
+
+    <script>
+      // เก็บ state ของหน้าปัจจุบัน
+      let currentPage = "index";
+
+      // Elements
+      const indexPage = document.getElementById("indexPage");
+      const aboutPage = document.getElementById("aboutPage");
+      const homeLink = document.getElementById("homeLink");
+      const aboutLink = document.getElementById("aboutLink");
+      const exploreBtn = document.getElementById("exploreBtn");
+      const toonGrid = document.getElementById("toonGrid");
+
+      // ฟังก์ชันแสดงหน้าหลัก
+      function showIndex() {
+        indexPage.classList.remove("hidden");
+        aboutPage.classList.add("hidden");
+        currentPage = "index";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ฟังก์ชันแสดงหน้าเกี่ยวกับ
+      function showAbout() {
+        indexPage.classList.add("hidden");
+        aboutPage.classList.remove("hidden");
+        currentPage = "about";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Event Listeners
+      homeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        showIndex();
+      });
+
+      aboutLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        showAbout();
+      });
+
+      exploreBtn.addEventListener("click", () => {
+        toonGrid.scrollIntoView({ behavior: "smooth" });
+      });
+
+      // เพิ่ม animation เมื่อ scroll
+      const toonCards = document.querySelectorAll(".toon-card");
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "0";
+            entry.target.style.transform = "translateY(20px)";
+
+            setTimeout(() => {
+              entry.target.style.transition = "opacity 0.5s, transform 0.5s";
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }, 100);
+
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      toonCards.forEach((card) => {
+        observer.observe(card);
+
+        // เพิ่ม click effect
+        card.addEventListener("click", () => {
+          card.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            card.style.transform = "";
+          }, 200);
+
+          alert("คุณเลือก: " + card.querySelector("h3").textContent);
+        });
+      });
+
+      // ทำให้หน้าเว็บมีชีวิตชีวามากขึ้น
+      console.log("🎨 Welcome to Toon World!");
+    </script>
+  </body>
+</html>
